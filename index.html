@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barbershop | Tu Estilo, Nuestra Pasión</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #f8fafc;
+            --secondary: #e2e8f0;
+            --accent: #3b82f6;
+            --accent-light: #93c5fd;
+            --text: #22223b;
+            --text-light: #5f6c7b;
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: var(--primary);
+            font-family: 'Montserrat', Arial, sans-serif;
+            color: var(--text);
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+        header {
+            background: linear-gradient(90deg, var(--accent-light) 0%, var(--accent) 100%);
+            color: #fff;
+            padding: 2rem 0 1.2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        header h1 {
+            font-size: 2.8rem;
+            letter-spacing: 2px;
+            font-weight: 700;
+            animation: fadeInDown 1s ease;
+        }
+        header p {
+            font-size: 1.2rem;
+            margin-top: .5rem;
+            animation: fadeInUp 1.3s ease;
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-40px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(40px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+        nav {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+        nav a {
+            color: #fff;
+            font-weight: 500;
+            text-decoration: none;
+            padding-bottom: 2px;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+        nav a:hover {
+            border-bottom: 2px solid #fff;
+        }
+        .container {
+            max-width: 900px;
+            margin: 2.5rem auto;
+            padding: 0 1.2rem;
+        }
+        .services {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: center;
+            margin-top: 2rem;
+            margin-bottom: 2rem;
+        }
+        .service-card {
+            background: var(--secondary);
+            border-radius: 1rem;
+            box-shadow: 0 3px 16px rgba(59,130,246,0.06);
+            padding: 2rem 1.5rem;
+            flex: 1 1 180px;
+            min-width: 220px;
+            max-width: 270px;
+            text-align: center;
+            transition: transform 0.35s cubic-bezier(.25,.8,.25,1), box-shadow 0.35s;
+            cursor: pointer;
+            animation: popIn 0.9s cubic-bezier(.25,.8,.25,1);
+        }
+        .service-card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 8px 24px rgba(59,130,246,0.14);
+            background: #fff;
+        }
+        @keyframes popIn {
+            from { transform: scale(0.95); opacity: 0;}
+            to { transform: scale(1); opacity: 1;}
+        }
+        .service-icon {
+            font-size: 2.7rem;
+            margin-bottom: .7rem;
+            color: var(--accent);
+            transition: color .35s;
+        }
+        .service-card:hover .service-icon {
+            color: #22223b;
+        }
+        .service-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: .4rem;
+        }
+        .service-desc {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+        .contact {
+            background: var(--accent-light);
+            border-radius: 1rem;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: var(--text);
+            box-shadow: 0 2px 10px rgba(59,130,246,0.09);
+            animation: fadeInUp 1.2s cubic-bezier(.25,.8,.25,1);
+        }
+        .contact h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: .8rem;
+            color: var(--accent);
+        }
+        .contact-list {
+            margin: 0;
+            padding: 0;
+            list-style: none;
+            font-size: 1.1rem;
+        }
+        .contact-list li {
+            margin-bottom: .6rem;
+        }
+        .contact a {
+            color: var(--accent);
+            font-weight: 600;
+            text-decoration: none;
+            transition: color .2s;
+        }
+        .contact a:hover {
+            color: #2563eb;
+            text-decoration: underline;
+        }
+        footer {
+            background: var(--secondary);
+            text-align: center;
+            font-size: 1rem;
+            padding: 1rem 0;
+            color: var(--text-light);
+            margin-top: 2.5rem;
+        }
+        @media (max-width: 700px) {
+            .services {
+                flex-direction: column;
+                gap: 1.2rem;
+            }
+            .service-card {
+                max-width: 100%;
+            }
+            .container {
+                padding: 0 .5rem;
+            }
+        }
+    </style>
+    <!-- Iconos de https://fonts.google.com/icons y https://fontawesome.com/ -->
+    <script src="https://kit.fontawesome.com/976f37ffd1.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <header>
+        <h1>Barbershop</h1>
+        <p>Tu Estilo, Nuestra Pasión</p>
+        <nav>
+            <a href="#servicios">Servicios</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+    <main class="container">
+        <section id="servicios">
+            <h2 style="text-align:center; margin-bottom:1.5rem; color:var(--accent); font-size:2rem; font-weight:700; letter-spacing:1px;">Nuestros Servicios</h2>
+            <div class="services">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-cut"></i></div>
+                    <div class="service-title">Corte de Pelo</div>
+                    <div class="service-desc">Cortes modernos y clásicos, asesoría personalizada para realzar tu estilo.</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-paint-brush"></i></div>
+                    <div class="service-title">Tinte</div>
+                    <div class="service-desc">Colores vibrantes y naturales. Renueva tu look con productos de calidad.</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-wave-square"></i></div>
+                    <div class="service-title">Ondulaciones</div>
+                    <div class="service-desc">Ondas perfectas y duraderas. Luce una cabellera con volumen y movimiento.</div>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-beard"></i></div>
+                    <div class="service-title">Perfilado de Barba</div>
+                    <div class="service-desc">Diseño y perfilado profesional para una barba impecable y definida.</div>
+                </div>
+            </div>
+        </section>
+        <section id="contacto" class="contact" style="margin-top:3rem;">
+            <h3>¡Visítanos o contáctanos!</h3>
+            <ul class="contact-list">
+                <li><i class="fas fa-map-marker-alt"></i> Av. Perú 123</li>
+                <li><i class="fas fa-phone-alt"></i> <a href="tel:969843051">969 843 051</a></li>
+                <li><i class="fas fa-clock"></i> Lunes a Sábado: 9:00am - 8:00pm</li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        &copy; 2025 Barbershop. Todos los derechos reservados.
+    </footer>
+    <script>
+        // Animación suave al navegar por secciones
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href.startsWith('#')) {
+                    e.preventDefault();
+                    document.querySelector(href).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
